@@ -1,13 +1,24 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
   "name": "Kerala Shop Mate",
-  "orientation": "any",
-  "scope": "/Kerala--shop-mate/",
   "short_name": "Kerala Shop Mate",
-  "start_url": "/Kerala--shop-mate/source_1797410883494.html",
-  "theme_color": "#ffffff",
-  "id": "com.vrcreations. keralashopmate ",
-  "description": "Find nearby shops in kerala.call,WhatsApp and visit and easily."
+  "id": "/Kerala--shop-mate/",
+  "description": "Find shops, workshops, showrooms and hotels in Kerala. Search any item and see which shop has it.",
+  "start_url": "/Kerala--shop-mate/",
+  "scope": "/Kerala--shop-mate/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#008040",
+  "lang": "en",
+  "categories": [
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
