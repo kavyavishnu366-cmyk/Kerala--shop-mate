@@ -2505,5 +2505,28 @@ Payment through Google Play subscription.`,"Selected plan copied"),className:"ro
 </script>
   <script data-metaai-external-links="1">(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
-</body>
+<script>
+window.buyShopHubPlan=async function(plan){
+ const sku=plan==='yearly'?'shop_yearly_1999':'shop_monthly_199';
+ try{
+  if(!window.getDigitalGoodsService) throw new Error('Open Kerala ShopHub from Google Play to pay.');
+  const service=await window.getDigitalGoodsService('https://play.google.com/billing');
+  const details=await service.getDetails([sku]);
+  if(!details.length) throw new Error('Plan is not available yet in Google Play.');
+  const request=new PaymentRequest([{supportedMethods:'https://play.google.com/billing',data:{sku}}],{total:{label:details[0].title,amount:{currency:details[0].price.currency,value:details[0].price.value}}});
+  const response=await request.show();
+  await response.complete('success');
+  localStorage.setItem('shophub_subscription',JSON.stringify({plan,sku,purchaseToken:response.details.purchaseToken||'',time:Date.now()}));
+  alert('Subscription successful. Thank you!');
+ }catch(e){ if(e.name!=='AbortError') alert(e.message||'Payment could not be completed.'); }
+};
+document.addEventListener('click',function(e){
+ const b=e.target.closest('button'); if(!b) return;
+ if(b.textContent.trim()==='Select plan'){
+   const card=b.closest('div'); const txt=(card&&card.parentElement?card.parentElement.textContent:'');
+   const plan=txt.includes('1,999')?'yearly':'monthly';
+   setTimeout(()=>window.buyShopHubPlan(plan),300);
+ }
+},true);
+</script></body>
 </html>
