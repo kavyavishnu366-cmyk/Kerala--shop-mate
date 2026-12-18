@@ -1,18 +1,11 @@
 {
-  "name": "Kerala Shop Mate",
-  "short_name": "Kerala Shop Mate",
-  "id": "/Kerala--shop-mate/",
-  "description": "Find shops, workshops, showrooms and hotels in Kerala. Search any item and see which shop has it.",
-  "start_url": "/Kerala--shop-mate/",
-  "scope": "/Kerala--shop-mate/",
+  "name": "Kerala Shop Hub",
+  "short_name": "Shop Hub",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#008040",
-  "lang": "en",
-  "categories": [
-    "shopping"
-  ],
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
   "icons": [
     {
       "src": "icon-512.png",
