@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kerala Shop Hub Pro</title><meta name="theme-color" content="#063d2c"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kerala Shop Hub Pro</title><meta name="theme-color" content="#063d2c"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}body{background:#063d2c;color:#fff;padding-bottom:118px}
 header{display:flex;align-items:center;gap:10px;padding:16px;background:linear-gradient(#07503a,#042e21);position:sticky;top:0;z-index:5}
 .logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#ffd34d,#f5a623);display:grid;place-items:center;font-size:28px;box-shadow:0 6px 18px #0008}
@@ -57,4 +57,4 @@ shops.unshift({name:name.value,cat:cat.value,place:place.value,phone:phone.value
 try{localStorage.setItem('ksh_shops',JSON.stringify(shops))}catch(e){shops[0].img='';localStorage.setItem('ksh_shops',JSON.stringify(shops))}
 alert('Shop saved ✅');show('home');render()}
 q.addEventListener('input',render);render();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script></body></html>
